@@ -10,7 +10,7 @@
     "ts:check": "tsc --noEmit --project tsconfig.app.json",
     "ts:check-strict": "tsc --noEmit --strict --noUnusedLocals --noUnusedParameters",
     "preview": "vite preview",
-    "generate:api-client": "npx @hey-api/openapi-ts -i http://localhost:5101/docs-json -o ./src/services/api-client -c legacy/axios",
+    "generate:api-client": "npx @hey-api/openapi-ts -i https://dentlink.ru/api/api-json -o ./services/api-client",
     "update-ui-lib": "yarn add /Users/kirillzolkin/WebstormProjects/CRM/crm-ui/crm-ui-1.0.0.tgz",
     "link:crm-ui": "yarn link crm-ui",
     "unlink:crm-ui": "yarn unlink crm-ui && yarn install",
@@ -18,10 +18,12 @@
     "use:crm-ui-archive": "yarn unlink crm-ui || true && yarn add /Users/kirillzolkin/WebstormProjects/CRM/crm-ui/crm-ui-1.0.0.tgz"
   },
   "dependencies": {
+    "@rollup/rollup-darwin-arm64": "^4.55.1",
     "@types/react-router-dom": "^5.3.3",
     "axios": "^1.11.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
+    "crm-ui": "file:/Users/kirillzolkin/WebstormProjects/CRM/crm-ui/crm-ui-1.0.0.tgz",
     "mobx": "^6.13.7",
     "mobx-react-lite": "^4.1.0",
     "react": "^19.1.1",
