@@ -1,0 +1,101 @@
+.app-left-menu {
+  --_width: var(--app-left-menu-width, 240px);
+  --_collapsed-width: var(--app-left-menu-collapsed-width, 64px);
+  width: var(--_width);
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  box-sizing: border-box;
+  transition: width .25s ease;
+  background: var(--app-color-white);
+  border-right: 1px solid rgba(0,0,0,0.08);
+  font-family: inherit;
+  color: var(--app-color-black);
+}
+.app-left-menu.is-collapsed { width: var(--_collapsed-width); }
+
+.app-left-menu__inner { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 8px 4px 12px; }
+.app-left-menu__list { list-style: none; margin: 0; padding: 0; }
+.app-left-menu__node-wrapper { margin: 2px 0; }
+
+/* Items */
+.app-left-menu__item, .app-left-menu__group-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  border-radius: var(--app-border-radius-sm);
+  position: relative;
+  transition: background .15s ease, color .15s ease, padding .25s ease;
+}
+.app-left-menu__item:hover:not(.is-disabled),
+.app-left-menu__group-header:hover { background: rgba(0,0,0,0.04); }
+.app-left-menu__item.is-active { background: var(--app-color-primary-bg); color: var(--app-color-primary-text); font-weight: 600; }
+.app-left-menu__item.is-disabled { opacity: .5; cursor: not-allowed; }
+
+/* Inner content alignment */
+.app-left-menu__item-inner { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.app-left-menu__icon { width: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.app-left-menu__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Expand icon */
+.app-left-menu__expand-icon { margin-left: auto; display: flex; align-items: center; opacity: .7; transition: transform .2s ease; }
+.app-left-menu__item.is-expanded > .app-left-menu__expand-icon,
+.app-left-menu__group-header.is-expanded .app-left-menu__expand-icon { transform: rotate(180deg); }
+
+/* Sub list */
+.app-left-menu__sub { list-style: none; margin: 4px 0 4px; padding: 0 0 0 8px; border-left: 1px solid rgba(0,0,0,0.08); }
+.app-left-menu.is-collapsed .app-left-menu__sub { display: none; }
+
+/* Group header */
+.app-left-menu__group { margin: 4px 0 2px; }
+.app-left-menu__group-header { font-weight: 600; }
+
+/* Collapse bar */
+.app-left-menu__collapse-bar { width: 0; position: relative; }
+.app-left-menu__collapse-btn {
+  position: absolute;
+  top: 8px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-color-white);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  transition: background .15s ease;
+}
+.app-left-menu__collapse-btn:hover { background: var(--app-color-primary-bg); }
+
+/* Collapsed state adjustments */
+.app-left-menu.is-collapsed .app-left-menu__item,
+.app-left-menu.is-collapsed .app-left-menu__group-header { justify-content: center; padding: 8px 6px; }
+.app-left-menu.is-collapsed .app-left-menu__label,
+.app-left-menu.is-collapsed .app-left-menu__expand-icon { display: none; }
+
+/* Scrollbar styling (webkit) */
+.app-left-menu__inner::-webkit-scrollbar { width: 8px; }
+.app-left-menu__inner::-webkit-scrollbar-track { background: transparent; }
+.app-left-menu__inner::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+.app-left-menu__inner::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
+
+@media (prefers-color-scheme: dark) {
+  .app-left-menu { background: #1f2937; color: #f1f5f9; border-right-color: rgba(255,255,255,0.08); }
+  .app-left-menu__item:hover:not(.is-disabled),
+  .app-left-menu__group-header:hover { background: rgba(255,255,255,0.08); }
+  .app-left-menu__item.is-active { background: rgba(125,211,252,0.15); }
+  .app-left-menu__collapse-btn { background: #1f2937; border-color: rgba(255,255,255,0.15); }
+  .app-left-menu__collapse-btn:hover { background: rgba(125,211,252,0.15); }
+  .app-left-menu__sub { border-left-color: rgba(255,255,255,0.12); }
+}

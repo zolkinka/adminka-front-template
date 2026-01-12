@@ -1,0 +1,59 @@
+@import '../../styles/variables.css';
+
+.app-base-input__wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.app-base-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--app-color-black);
+  font-family: 'Roboto', sans-serif;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.app-base-input__right-icon {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.app-base-input::placeholder {
+  color: var(--app-color-secondary-text);
+  opacity: 1;
+}
+
+.app-base-input:disabled {
+  color: var(--app-color-secondary);
+  cursor: not-allowed;
+}
+
+/* Убираем стили автозаполнения браузера */
+.app-base-input:-webkit-autofill,
+.app-base-input:-webkit-autofill:hover,
+.app-base-input:-webkit-autofill:focus,
+.app-base-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px var(--app-color-white) inset !important;
+  -webkit-text-fill-color: var(--app-color-black) !important;
+}
+
+/* Убираем стрелки у input type="number" */
+.app-base-input[type="number"]::-webkit-outer-spin-button,
+.app-base-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.app-base-input[type="number"] {
+  -moz-appearance: textfield;
+}
