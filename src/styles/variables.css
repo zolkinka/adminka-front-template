@@ -1,49 +1,56 @@
 :root {
-  /* Colors - Primary */
-  --app-color-primary: #1976d2;
-  --app-color-primary-hover: #1565c0;
-  --app-color-primary-dark: #0d47a1;
-  --app-color-primary-bg: #e3f2fd;
-  --app-color-primary-text: #1976d2;
+  /* Colors - Primary (Blue from Figma) */
+  --app-color-primary: #5785EF; /* Blue/500 */
+  --app-color-primary-hover: #5993FF; /* Blue/400 */
+  --app-color-primary-active: #5993FF; /* Blue/400 */
+  --app-color-primary-dark: #5785EF; /* Blue/500 */
+  --app-color-primary-bg: #EDF6FF; /* Blue/25 */
+  --app-color-primary-text: #5785EF; /* Blue/500 */
+  --app-color-primary-disabled: #9CC9FF; /* Blue/100 */
 
-  /* Colors - Secondary */
-  --app-color-secondary: #757575;
-  --app-color-secondary-hover: #616161;
-  --app-color-secondary-dark: #424242;
-  --app-color-secondary-bg: #f5f5f5;
-  --app-color-secondary-text: #757575;
+  /* Colors - Secondary (Gray from Figma) */
+  --app-color-secondary: #767676; /* Gray/600 */
+  --app-color-secondary-hover: #626262; /* Gray/700 */
+  --app-color-secondary-active: #626262; /* Gray/700 */
+  --app-color-secondary-dark: #767676; /* Gray/600 */
+  --app-color-secondary-bg: #F5F5F5; /* Gray/100 */
+  --app-color-secondary-text: #767676; /* Gray/600 */
 
-  /* Colors - Green */
-  --app-color-green: #4caf50;
-  --app-color-green-hover: #43a047;
-  --app-color-green-dark: #2e7d32;
-  --app-color-green-bg: #e8f5e9;
-  --app-color-green-text: #4caf50;
+  /* Colors - Green (from Figma) */
+  --app-color-green: #16C987; /* Green/300 */
+  --app-color-green-hover: #4BD298; /* Green/200 */
+  --app-color-green-active: #4BD298; /* Green/200 */
+  --app-color-green-dark: #16C987; /* Green/300 */
+  --app-color-green-bg: #DEF7E7; /* Green/25 */
+  --app-color-green-text: #16C987; /* Green/300 */
 
-  /* Colors - Red */
-  --app-color-red: #f44336;
-  --app-color-red-hover: #e53935;
-  --app-color-red-dark: #c62828;
-  --app-color-red-bg: #ffebee;
-  --app-color-red-text: #f44336;
+  /* Colors - Red (from Figma) */
+  --app-color-red: #E83046; /* Red/300 */
+  --app-color-red-hover: #ED5E6F; /* Red/200 */
+  --app-color-red-active: #ED5E6F; /* Red/200 */
+  --app-color-red-dark: #E83046; /* Red/300 */
+  --app-color-red-bg: #FBDFE2; /* Red/25 */
+  --app-color-red-text: #E83046; /* Red/300 */
 
-  /* Colors - Yellow */
-  --app-color-yellow: #ff9800;
-  --app-color-yellow-hover: #fb8c00;
-  --app-color-yellow-dark: #e65100;
-  --app-color-yellow-bg: #fff3e0;
-  --app-color-yellow-text: #ff9800;
+  /* Colors - Yellow (from Figma) */
+  --app-color-yellow: #FFC007; /* Yellow/300 */
+  --app-color-yellow-hover: #FFCA28; /* Yellow/200 */
+  --app-color-yellow-active: #FFCA28; /* Yellow/200 */
+  --app-color-yellow-dark: #FFC007; /* Yellow/300 */
+  --app-color-yellow-bg: #FFF2D9; /* Yellow/50 */
+  --app-color-yellow-text: #FFC007; /* Yellow/300 */
 
   /* Base Colors */
-  --app-color-white: #ffffff;
-  --app-color-black: #000000;
-  --app-color-text: #212121;
-  --app-color-text-secondary: #757575;
-  --app-color-text-disabled: #9e9e9e;
-  --app-color-border: #e0e0e0;
-  --app-color-divider: #e0e0e0;
-  --app-color-background: #fafafa;
-  --app-color-surface: #ffffff;
+  --app-color-white: #FFFFFF; /* Gray/25 from Figma */
+  --app-color-black: #302F2D; /* Gray/900 from Figma */
+  --app-color-transparent: transparent;
+  --app-color-text: #302F2D; /* Gray/900 */
+  --app-color-text-secondary: #767676; /* Gray/600 */
+  --app-color-text-disabled: #BEBEBE; /* Gray/400 */
+  --app-color-border: #E1E1E1; /* Gray/300 */
+  --app-color-divider: #EFEFEF; /* Gray/200 */
+  --app-color-background: #F7F7F8; /* Gray/50 */
+  --app-color-surface: #FFFFFF;
 
   /* Border Radius */
   --app-border-radius-sm: 4px;
@@ -82,4 +89,12 @@
   --app-transition-fast: 150ms;
   --app-transition-normal: 250ms;
   --app-transition-slow: 350ms;
+
+  /* Disabled State */
+  --app-disabled-opacity: 0.6;
+
+  /* Focus Ring */
+  --app-focus-ring-width: 2px;
+  --app-focus-ring-color: #5993FF; /* Blue/400 */
+  --app-focus-ring-offset: 2px;
 }
