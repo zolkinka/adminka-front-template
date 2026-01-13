@@ -1,61 +1,86 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { CSSProperties } from 'react';
+import { getIconComponent, isColorable, type IconName } from './icons/types';
 import './AppIcon.css';
-import { getIconProviderConfig, ensureProviderStyles } from './providers';
 
 export interface AppIconProps {
-  /** Название иконки без префикса (например: "search", а не "mdi-search") */
-  icon: string;
-  /** Размер в пикселях */
+  /** Название иконки из дизайн-системы */
+  icon: IconName;
+  /** Размер в пикселях (по умолчанию 24) */
   size?: number;
-  /** Цвет иконки (css color) */
+  /** Цвет иконки (работает только для монохромных иконок) */
   color?: string;
-  /** Дополнительный css класс */
+  /** Дополнительный CSS класс */
   className?: string;
-  /** Имя провайдера (на будущее). Сейчас поддерживается только 'mdi' */
-  provider?: string;
-  /** aria-label для доступности. Если не указано добавляется aria-hidden */
+  /** aria-label для доступности */
   ariaLabel?: string;
+  /** onClick обработчик */
+  onClick?: (e: React.MouseEvent<HTMLSpanElement>) => void;
 }
 
 /**
- * Универсальный компонент иконки. Текущая реализация использует webfont Material Design Icons (MDI).
- * Реализация абстрагирована через слой провайдера для будущей замены/добавления паков.
+ * Компонент для отображения иконок из дизайн-системы.
+ * 
+ * Особенности:
+ * - Использует SVG файлы из assets/icons
+ * - Поддерживает перекрашивание монохромных иконок через prop `color`
+ * - Цветные иконки (google, yandex, apple) не перекрашиваются
+ * - Оптимизирован для использования в таблицах и больших списках
+ * 
+ * @example
+ * ```tsx
+ * <AppIcon icon="search" size={24} color="#FF0000" />
+ * <AppIcon icon="google" size={32} /> // цветная иконка
+ * ```
  */
 export const AppIcon: React.FC<AppIconProps> = ({
   icon,
-  size,
+  size = 24,
   color,
   className = '',
-  provider = 'mdi',
   ariaLabel,
+  onClick,
 }) => {
-  const providerConfig = getIconProviderConfig(provider);
+  const IconComponent = getIconComponent(icon);
+  const canBeColored = isColorable(icon);
 
-  useEffect(() => {
-    ensureProviderStyles(provider);
-  }, [provider]);
+  if (!IconComponent) {
+    console.warn(`AppIcon: иконка "${icon}" не найдена`);
+    return null;
+  }
 
-  const fullClassName = useMemo(() => {
-    const base = ['app-icon', `app-icon--${provider}`, providerConfig.baseClass];
-    if (icon) base.push(`${providerConfig.prefix}-${icon}`); // например mdi mdi-search
-    if (className) base.push(className);
-    return base.filter(Boolean).join(' ');
-  }, [provider, providerConfig, icon, className]);
+  const wrapperStyle: CSSProperties = {
+    width: size,
+    height: size,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  };
 
-  const style: React.CSSProperties = {};
-  if (size) style.fontSize = `${size}px`;
-  if (color) style.color = color;
+  const svgStyle: CSSProperties = {
+    width: '100%',
+    height: '100%',
+  };
+
+  // Применяем цвет только если иконка монохромная
+  if (color && canBeColored) {
+    svgStyle.color = color;
+  }
+
+  const wrapperClassName = `app-icon ${className}`.trim();
 
   return (
-    <i
-      className={fullClassName}
-      style={style}
-      data-icon={icon}
-      data-provider={provider}
+    <span
+      className={wrapperClassName}
+      style={wrapperStyle}
       role={ariaLabel ? 'img' : undefined}
       aria-label={ariaLabel}
       aria-hidden={ariaLabel ? undefined : 'true'}
-    />
+      onClick={onClick}
+      data-icon={icon}
+    >
+      <IconComponent style={svgStyle} />
+    </span>
   );
 };
 

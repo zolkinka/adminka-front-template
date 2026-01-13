@@ -1,2 +1,2 @@
 export { AppIcon, type AppIconProps } from './AppIcon';
-export * from './providers';
+export { type IconName, getAvailableIcons, isColorable } from './icons/types';
