@@ -1,0 +1,49 @@
+.app-table__wrapper { width: 100%; overflow-x: auto; }
+
+.app-table { width: 100%; border-collapse: separate; border-spacing: 0; font: inherit; color: var(--app-color-black); background: var(--app-color-white); }
+.app-table thead { background: rgba(0,0,0,0.03); }
+.app-table--color-primary thead { background: var(--app-color-primary-bg); }
+.app-table--color-secondary thead { background: var(--app-color-secondary-bg); }
+.app-table--color-green thead { background: var(--app-color-green-bg); }
+.app-table--color-red thead { background: var(--app-color-red-bg); }
+.app-table--color-yellow thead { background: var(--app-color-yellow-bg); }
+
+.app-table__th, .app-table__cell { padding: 10px 14px; text-align: left; vertical-align: middle; font-size: 14px; line-height: 1.4; }
+.app-table--compact .app-table__th, .app-table--compact .app-table__cell { padding: 6px 10px; font-size: 13px; }
+
+.app-table__th { font-weight: 600; position: relative; z-index: 1; }
+.app-table__th.is-sticky { position: sticky; top: 0; backdrop-filter: blur(2px); }
+.app-table__th.is-align-center, .app-table__cell.is-align-center { text-align: center; }
+.app-table__th.is-align-right, .app-table__cell.is-align-right { text-align: right; }
+
+.app-table--bordered .app-table__th, .app-table--bordered .app-table__cell { border: 1px solid rgba(0,0,0,0.08); }
+.app-table--bordered { border: 1px solid rgba(0,0,0,0.08); border-radius: var(--app-border-radius-md); overflow: hidden; }
+.app-table--bordered thead .app-table__th + .app-table__th { /* allow collapse look */ }
+
+/* Zebra */
+.app-table--zebra tbody .app-table__row:nth-child(odd) { background: rgba(0,0,0,0.02); }
+
+/* Hover / clickable */
+.app-table--clickable tbody .app-table__row { cursor: pointer; transition: background .15s ease; }
+.app-table--clickable tbody .app-table__row:hover { background: var(--app-color-primary-bg); }
+
+/* Empty row */
+.app-table__row--empty .app-table__cell { text-align: center; font-style: italic; opacity: .7; }
+
+/* Boolean symbol style (optional) */
+.app-table__cell:has(> .app-table__bool) { text-align: center; }
+.app-table__bool { display: inline-block; width: 20px; text-align: center; font-weight: 600; }
+
+@media (prefers-color-scheme: dark) {
+  .app-table { color: #f1f5f9; background: #1f2937; }
+  .app-table thead { background: rgba(255,255,255,0.06); }
+  .app-table--color-primary thead { background: rgba(125,211,252,0.12); }
+  .app-table--color-secondary thead { background: rgba(168,162,158,0.12); }
+  .app-table--color-green thead { background: rgba(134,239,172,0.12); }
+  .app-table--color-red thead { background: rgba(253,164,175,0.12); }
+  .app-table--color-yellow thead { background: rgba(254,215,170,0.12); }
+  .app-table--bordered .app-table__th, .app-table--bordered .app-table__cell { border-color: rgba(255,255,255,0.12); }
+  .app-table--bordered { border-color: rgba(255,255,255,0.12); }
+  .app-table--clickable tbody .app-table__row:hover { background: rgba(125,211,252,0.15); }
+  .app-table--zebra tbody .app-table__row:nth-child(odd) { background: rgba(255,255,255,0.04); }
+}

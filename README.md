@@ -1,6 +1,25 @@
-# React + TypeScript + Vite
+# DentLab Front React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Фронтенд приложение для сервиса коммуникации между зуботехническими лабораториями и стоматологическими клиниками.
+
+## Технологии
+
+- React 19
+- TypeScript 5.8
+- Vite 7
+- MobX 6
+- Storybook 10
+
+## Storybook
+
+В проекте настроен Storybook для разработки и документирования UI компонентов.
+
+Запуск Storybook:
+```bash
+pnpm run storybook
+```
+
+Подробная документация: [docs/STORYBOOK.md](docs/STORYBOOK.md)
 
 Currently, two official plugins are available:
 

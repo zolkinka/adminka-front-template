@@ -1,0 +1,79 @@
+.app-tooltip {
+  position: fixed;
+  top: 0; left: 0; /* будет переопределено inline стилем */
+  max-width: 280px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #111827; /* fallback black */
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 14px -2px rgba(0,0,0,.28), 0 2px 4px rgba(0,0,0,.16);
+  z-index: 2147483500;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity .12s ease, transform .12s ease;
+}
+.app-tooltip[style*='visible'] { opacity: 1; pointer-events: auto; }
+
+.app-tooltip__inner { display: flex; flex-direction: column; gap: 4px; }
+.app-tooltip__title { font-weight: 600; font-size: 12px; }
+.app-tooltip__desc { font-size: 12px; opacity: .85; white-space: pre-wrap; }
+
+/* Arrow */
+.app-tooltip__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* Position arrow relative to place */
+/* top variants => arrow at bottom */
+.app-tooltip-place-top .app-tooltip__arrow,
+.app-tooltip-place-top-left .app-tooltip__arrow,
+.app-tooltip-place-top-right .app-tooltip__arrow { bottom: -4px; left: 50%; transform: translateX(-50%) rotate(45deg); }
+.app-tooltip-place-top-left .app-tooltip__arrow { left: 16px; }
+.app-tooltip-place-top-right .app-tooltip__arrow { left: calc(100% - 16px); }
+
+/* bottom variants => arrow at top */
+.app-tooltip-place-bottom .app-tooltip__arrow,
+.app-tooltip-place-bottom-left .app-tooltip__arrow,
+.app-tooltip-place-bottom-right .app-tooltip__arrow { top: -4px; left: 50%; transform: translateX(-50%) rotate(45deg); }
+.app-tooltip-place-bottom-left .app-tooltip__arrow { left: 16px; }
+.app-tooltip-place-bottom-right .app-tooltip__arrow { left: calc(100% - 16px); }
+
+/* right variants => arrow on left */
+.app-tooltip-place-right .app-tooltip__arrow,
+.app-tooltip-place-right-top .app-tooltip__arrow,
+.app-tooltip-place-right-bottom .app-tooltip__arrow { left: -4px; top: 50%; transform: translateY(-50%) rotate(45deg); }
+.app-tooltip-place-right-top .app-tooltip__arrow { top: 12px; }
+.app-tooltip-place-right-bottom .app-tooltip__arrow { top: calc(100% - 12px); }
+
+/* left variants => arrow on right */
+.app-tooltip-place-left .app-tooltip__arrow,
+.app-tooltip-place-left-top .app-tooltip__arrow,
+.app-tooltip-place-left-bottom .app-tooltip__arrow { right: -4px; top: 50%; transform: translateY(-50%) rotate(45deg); }
+.app-tooltip-place-left-top .app-tooltip__arrow { top: 12px; }
+.app-tooltip-place-left-bottom .app-tooltip__arrow { top: calc(100% - 12px); }
+
+/* Colors (use palette variables when доступно) */
+.app-tooltip--black { background:#111827; color:#fff; }
+.app-tooltip--primary { background: var(--app-color-primary-dark, #0369a1); }
+.app-tooltip--secondary { background: var(--app-color-secondary-dark, #374151); }
+.app-tooltip--green { background: var(--app-color-green-dark, #15803d); }
+.app-tooltip--red { background: var(--app-color-red-dark, #dc2626); }
+.app-tooltip--yellow { background: var(--app-color-yellow-dark, #9a3412); }
+
+/* Inherit arrow color */
+.app-tooltip__arrow { box-shadow: -1px -1px 1px rgba(0,0,0,.08); }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .app-tooltip { font-size: 11px; max-width: 240px; }
+  .app-tooltip__title { font-size: 11px; }
+}

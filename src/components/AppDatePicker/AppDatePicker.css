@@ -1,0 +1,123 @@
+/* AppDatePicker Component Styles */
+.app-date-picker {
+  width: 100%;
+}
+
+.app-date-picker__icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-date-picker__clear {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  display: flex
+;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-date-picker__clear:hover {
+  background-color: var(--app-color-secondary-bg);
+  opacity: 1;
+}
+
+.app-date-picker__calendar {
+  padding: 16px;
+  min-width: 280px;
+  background: var(--app-color-white);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.app-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.app-date-picker__month-year {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--app-color-black);
+}
+
+.app-date-picker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.app-date-picker__weekday {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-color-secondary-text);
+  text-transform: uppercase;
+}
+
+.app-date-picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.app-date-picker__day {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--app-color-black);
+}
+
+.app-date-picker__day:hover:not(.app-date-picker__day--disabled):not(.app-date-picker__day--empty) {
+  background-color: var(--app-color-primary-bg);
+  color: var(--app-color-primary-text);
+}
+
+.app-date-picker__day--selected {
+  background-color: var(--app-color-primary);
+  color: var(--app-color-white);
+  font-weight: 600;
+}
+
+.app-date-picker__day--selected:hover {
+  background-color: var(--app-color-primary-hover);
+}
+
+.app-date-picker__day--disabled {
+  color: var(--app-color-secondary);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-date-picker__day--empty {
+  cursor: default;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-date-picker__calendar {
+    min-width: 260px;
+    padding: 12px;
+  }
+  
+  .app-date-picker__day {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+}

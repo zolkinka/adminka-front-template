@@ -1,0 +1,67 @@
+/* Root portal container (создаётся провайдером) */
+.app-notifications-root {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none;
+  /* отдельный stacking context */
+  isolation: isolate;
+}
+
+.app-notifications-root * { box-sizing: border-box; }
+
+/* Стеки */
+.app-notifications-stack { 
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none; /* чтобы клики проходили сквозь пустое место */
+}
+.app-notifications-stack__item {
+  pointer-events: auto; /* взаимодействие с самим уведомлением */
+  animation: app-notification-enter .25s ease;
+  z-index: 2147483647; 
+}
+
+@keyframes app-notification-enter {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Усиление фона для восприятия поверх контента */
+.app-notifications-stack .app-alert {
+  position: relative;
+  backdrop-filter: blur(2px);
+}
+
+/* Делает фон менее прозрачным (создаём цвет поверх полупрозрачного исходного) */
+.app-notifications-stack .app-alert--primary { background: linear-gradient(var(--app-color-white), var(--app-color-white)) padding-box, var(--app-color-primary-bg); }
+.app-notifications-stack .app-alert--secondary { background: linear-gradient(var(--app-color-white), var(--app-color-white)) padding-box, var(--app-color-secondary-bg); }
+.app-notifications-stack .app-alert--green { background: linear-gradient(var(--app-color-white), var(--app-color-white)) padding-box, var(--app-color-green-bg); }
+.app-notifications-stack .app-alert--red { background: linear-gradient(var(--app-color-white), var(--app-color-white)) padding-box, var(--app-color-red-bg); }
+.app-notifications-stack .app-alert--yellow { background: linear-gradient(var(--app-color-white), var(--app-color-white)) padding-box, var(--app-color-yellow-bg); }
+
+/* Top positions */
+.app-notifications-stack--top-left { top: 16px; left: 16px; align-items: flex-start; }
+.app-notifications-stack--top-center { top: 16px; left: 50%; transform: translateX(-50%); align-items: center; }
+.app-notifications-stack--top-right { top: 16px; right: 16px; align-items: flex-end; }
+
+/* Bottom positions */
+.app-notifications-stack--bottom-left { bottom: 16px; left: 16px; align-items: flex-start; }
+.app-notifications-stack--bottom-center { bottom: 16px; left: 50%; transform: translateX(-50%); align-items: center; }
+.app-notifications-stack--bottom-right { bottom: 16px; right: 16px; align-items: flex-end; }
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .app-notifications-stack { width: calc(100vw - 24px); max-width: none; }
+  .app-notifications-stack--top-left,
+  .app-notifications-stack--top-right,
+  .app-notifications-stack--top-center { left: 50%; transform: translateX(-50%); right: auto; }
+  .app-notifications-stack--bottom-left,
+  .app-notifications-stack--bottom-right,
+  .app-notifications-stack--bottom-center { left: 50%; transform: translateX(-50%); right: auto; }
+}

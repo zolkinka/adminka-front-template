@@ -1,0 +1,23 @@
+.app-icon {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+  /* Плавное изменение цвета / размера */
+  transition: color .15s ease, font-size .15s ease;
+}
+
+/* Модификаторы под провайдер (пока один, оставляем задел) */
+.app-icon--mdi {
+  speak: none;
+}
+
+/* Пример утилитарных размеров (могут переопределяться size пропсом) */
+.app-icon.app-icon--sm { font-size: 14px; }
+.app-icon.app-icon--md { font-size: 20px; }
+.app-icon.app-icon--lg { font-size: 28px; }
+
+/* Доступность при фокусе через клавиатуру (если добавят tabindex наружу) */
+.app-icon:focus {
+  outline: 2px solid rgba(0,123,255,0.6);
+  outline-offset: 2px;
+}

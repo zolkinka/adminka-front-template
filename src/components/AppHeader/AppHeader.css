@@ -1,0 +1,58 @@
+.app-header {
+  --_height: var(--app-header-height, 56px);
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: var(--_height);
+  box-sizing: border-box;
+  padding: 0 16px;
+  gap: 8px;
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  border: 1px solid transparent;
+}
+
+.app-header--sticky { position: sticky; top: 0; left: 0; right: 0; z-index: 1000; }
+
+.app-header__section { display: flex; align-items: center; min-width: 0; }
+.app-header__section--left { gap: 8px; }
+.app-header__section--center { flex: 1 1 auto; justify-content: center; overflow: hidden; text-align: center; }
+.app-header__section--center > * { max-width: 100%; }
+.app-header__section--right { gap: 12px; margin-left: auto; }
+
+.app-header__menu-btn { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: inherit; width: 36px; height: 36px; border-radius: var(--app-border-radius-md); transition: background .15s ease, color .15s ease; }
+.app-header__menu-btn:hover { background: rgba(255,255,255,.12); }
+.app-header__menu-btn:active { background: rgba(255,255,255,.2); }
+.app-header__menu-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Variants */
+.app-header--filled { box-shadow: var(--app-shadow-sm); }
+.app-header--outline { background: var(--app-color-white); border-color: rgba(0,0,0,0.08); }
+
+/* Color themes for filled */
+.app-header--filled.app-header--color-primary { background: var(--app-color-primary-dark); color: #fff; }
+.app-header--filled.app-header--color-secondary { background: var(--app-color-secondary-dark); color: #fff; }
+.app-header--filled.app-header--color-green { background: var(--app-color-green-dark); color: #fff; }
+.app-header--filled.app-header--color-red { background: var(--app-color-red-dark); color: #fff; }
+.app-header--filled.app-header--color-yellow { background: var(--app-color-yellow-dark); color: #fff; }
+.app-header--filled.app-header--color-black { background: var(--app-color-black); color: #fff; }
+
+/* Outline color accents (thin border + subtle bg) */
+.app-header--outline.app-header--color-primary { border-color: var(--app-color-primary); background: var(--app-color-primary-bg); color: var(--app-color-primary-text); }
+.app-header--outline.app-header--color-secondary { border-color: var(--app-color-secondary); background: var(--app-color-secondary-bg); color: var(--app-color-secondary-text); }
+.app-header--outline.app-header--color-green { border-color: var(--app-color-green); background: var(--app-color-green-bg); color: var(--app-color-green-text); }
+.app-header--outline.app-header--color-red { border-color: var(--app-color-red); background: var(--app-color-red-bg); color: var(--app-color-red-text); }
+.app-header--outline.app-header--color-yellow { border-color: var(--app-color-yellow); background: var(--app-color-yellow-bg); color: var(--app-color-yellow-text); }
+.app-header--outline.app-header--color-black { border-color: var(--app-color-black); background: rgba(0,0,0,0.05); color: var(--app-color-black); }
+
+/* Menu open state accent (only when filled) */
+.app-header--menu-open.app-header--filled { box-shadow: var(--app-shadow-md); }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .app-header { padding: 0 12px; }
+  .app-header__section--right { gap: 8px; }
+  .app-header__menu-btn { width: 32px; height: 32px; }
+}

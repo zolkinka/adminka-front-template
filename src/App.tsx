@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { StoreProvider } from '@/providers/StoreProvider';
+import { NotificationsProvider } from '@/components/AppNotifications';
 import 'crm-ui/style.css';
 import '@/pages/pages.css';
 import './App.css'
@@ -39,7 +40,9 @@ const AppRouter = () => {
 function App() {
   return (
     <StoreProvider>
-      <AppRouter />
+      <NotificationsProvider defaultPosition="top-right" defaultTimeout={5000}>
+        <AppRouter />
+      </NotificationsProvider>
     </StoreProvider>
   );
 }

@@ -1,0 +1,197 @@
+/* Import global variables */
+@import '../../styles/variables.css';
+
+/* Base chip styles */
+.app-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--app-border-radius-full);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  padding: 0.25rem 0.75rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: all 0.2s ease-in-out;
+  font-family: inherit;
+}
+
+/* Clickable chip styles */
+.app-chip_clickable {
+  cursor: pointer;
+  outline: none;
+}
+
+.app-chip_clickable:focus-visible {
+  outline: var(--app-focus-ring-width) solid var(--app-focus-ring-color);
+  outline-offset: var(--app-focus-ring-offset);
+}
+
+/* Disabled state */
+.app-chip_disabled {
+  opacity: var(--app-disabled-opacity);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary color - filled variant */
+.app-chip_primary.app-chip_filled {
+  background-color: var(--app-color-primary-dark);
+  color: var(--app-color-white);
+  border-color: var(--app-color-primary-dark);
+}
+
+.app-chip_primary.app-chip_filled.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-primary-active);
+  border-color: var(--app-color-primary-active);
+}
+
+.app-chip_primary.app-chip_filled.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-primary-active);
+  border-color: var(--app-color-primary-active);
+}
+
+/* Primary color - outlined variant */
+.app-chip_primary.app-chip_outlined {
+  background-color: var(--app-color-transparent);
+  color: var(--app-color-primary-text);
+  border-color: var(--app-color-primary);
+}
+
+.app-chip_primary.app-chip_outlined.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-primary-bg);
+}
+
+.app-chip_primary.app-chip_outlined.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-primary-bg-active);
+}
+
+/* Secondary color - filled variant */
+.app-chip_secondary.app-chip_filled {
+  background-color: var(--app-color-secondary-dark);
+  color: var(--app-color-white);
+  border-color: var(--app-color-secondary-dark);
+}
+
+.app-chip_secondary.app-chip_filled.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-secondary-active);
+  border-color: var(--app-color-secondary-active);
+}
+
+.app-chip_secondary.app-chip_filled.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-secondary-active);
+  border-color: var(--app-color-secondary-active);
+}
+
+/* Secondary color - outlined variant */
+.app-chip_secondary.app-chip_outlined {
+  background-color: var(--app-color-transparent);
+  color: var(--app-color-secondary-text);
+  border-color: var(--app-color-secondary);
+}
+
+.app-chip_secondary.app-chip_outlined.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-secondary-bg);
+}
+
+.app-chip_secondary.app-chip_outlined.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-secondary-bg-active);
+}
+
+/* Green color - filled variant */
+.app-chip_green.app-chip_filled {
+  background-color: var(--app-color-green-dark);
+  color: var(--app-color-white);
+  border-color: var(--app-color-green-dark);
+}
+
+.app-chip_green.app-chip_filled.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-green-active);
+  border-color: var(--app-color-green-active);
+}
+
+.app-chip_green.app-chip_filled.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-green-active);
+  border-color: var(--app-color-green-active);
+}
+
+/* Green color - outlined variant */
+.app-chip_green.app-chip_outlined {
+  background-color: var(--app-color-transparent);
+  color: var(--app-color-green-text);
+  border-color: var(--app-color-green);
+}
+
+.app-chip_green.app-chip_outlined.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-green-bg);
+}
+
+.app-chip_green.app-chip_outlined.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-green-bg-active);
+}
+
+/* Red color - filled variant */
+.app-chip_red.app-chip_filled {
+  background-color: var(--app-color-red-dark);
+  color: var(--app-color-white);
+  border-color: var(--app-color-red-dark);
+}
+
+.app-chip_red.app-chip_filled.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-red-active);
+  border-color: var(--app-color-red-active);
+}
+
+.app-chip_red.app-chip_filled.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-red-active);
+  border-color: var(--app-color-red-active);
+}
+
+/* Red color - outlined variant */
+.app-chip_red.app-chip_outlined {
+  background-color: var(--app-color-transparent);
+  color: var(--app-color-red-text);
+  border-color: var(--app-color-red);
+}
+
+.app-chip_red.app-chip_outlined.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-red-bg);
+}
+
+.app-chip_red.app-chip_outlined.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-red-bg-active);
+}
+
+/* Yellow color - filled variant */
+.app-chip_yellow.app-chip_filled {
+  background-color: var(--app-color-yellow-dark);
+  color: var(--app-color-white);
+  border-color: var(--app-color-yellow-dark);
+}
+
+.app-chip_yellow.app-chip_filled.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-yellow-active);
+  border-color: var(--app-color-yellow-active);
+}
+
+.app-chip_yellow.app-chip_filled.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-yellow-active);
+  border-color: var(--app-color-yellow-active);
+}
+
+/* Yellow color - outlined variant */
+.app-chip_yellow.app-chip_outlined {
+  background-color: var(--app-color-transparent);
+  color: var(--app-color-yellow-text);
+  border-color: var(--app-color-yellow);
+}
+
+.app-chip_yellow.app-chip_outlined.app-chip_clickable:hover:not(.app-chip_disabled) {
+  background-color: var(--app-color-yellow-bg);
+}
+
+.app-chip_yellow.app-chip_outlined.app-chip_clickable:active:not(.app-chip_disabled) {
+  background-color: var(--app-color-yellow-bg-active);
+}
